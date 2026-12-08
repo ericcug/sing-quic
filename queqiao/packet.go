@@ -158,11 +158,11 @@ func (p *packetPipe) Close() error {
 	return nil
 }
 
-func (p *packetPipe) LocalAddr() net.Addr                { return M.Socksaddr{} }
+func (p *packetPipe) LocalAddr() net.Addr { return M.Socksaddr{} }
 func (p *packetPipe) SetDeadline(t time.Time) error {
 	p.deadline.Set(t)
 	p.writeDeadline.Set(t)
 	return nil
 }
-func (p *packetPipe) SetReadDeadline(t time.Time) error      { p.deadline.Set(t); return nil }
-func (p *packetPipe) SetWriteDeadline(t time.Time) error     { p.writeDeadline.Set(t); return nil }
+func (p *packetPipe) SetReadDeadline(t time.Time) error  { p.deadline.Set(t); return nil }
+func (p *packetPipe) SetWriteDeadline(t time.Time) error { p.writeDeadline.Set(t); return nil }

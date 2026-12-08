@@ -271,10 +271,10 @@ type ServerPortMux struct {
 	// it becomes the previous one and a fresh map starts. An active peer's
 	// next packet promotes it back, and a missing entry falls back to the
 	// primary socket, which is already what pickConn does.
-	routesMu sync.RWMutex
-	current  map[string]*net.UDPConn
-	previous map[string]*net.UDPConn
-	done     chan struct{}
+	routesMu  sync.RWMutex
+	current   map[string]*net.UDPConn
+	previous  map[string]*net.UDPConn
+	done      chan struct{}
 	closeOnce sync.Once
 	wg        sync.WaitGroup
 }

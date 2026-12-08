@@ -187,5 +187,3 @@ func TestStreamPipeHalfCloseDrainsBeforeEOF(t *testing.T) {
 		t.Fatalf("reply = %q", reply)
 	}
 }
-
-
